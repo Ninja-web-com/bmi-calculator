@@ -1,2 +1,3 @@
-# bmi-calculator
-BMI Calculator with clean UI - HTML CSS JavaScript
+# BMI Calculator
+
+Simple BMI Calculator built with HTML, CSS and JavaScript.

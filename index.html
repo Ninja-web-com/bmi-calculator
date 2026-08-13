@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BMI Calculator</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#11998e,#38ef7d);padding:20px}
+    .card{background:white;padding:40px;border-radius:20px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,0.15);text-align:center}
+    h1{margin-bottom:25px;color:#333}
+    input{width:100%;padding:14px;margin:10px 0;border:2px solid #eee;border-radius:12px;font-size:16px;outline:none}
+    input:focus{border-color:#11998e}
+    button{width:100%;padding:15px;margin-top:15px;background:#11998e;color:white;border:none;border-radius:12px;font-size:1.1rem;cursor:pointer;font-weight:600}
+    button:hover{background:#0e7c72}
+    #result{margin-top:25px;font-size:1.4rem;font-weight:600;min-height:40px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BMI Calculator</h1>
+    <input type="number" id="height" placeholder="Height (cm)" />
+    <input type="number" id="weight" placeholder="Weight (kg)" />
+    <button onclick="calculateBMI()">Calculate BMI</button>
+    <div id="result"></div>
+  </div>
+  <script>
+    function calculateBMI(){
+      const h = parseFloat(document.getElementById('height').value)/100;
+      const w = parseFloat(document.getElementById('weight').value);
+      if(!h || !w) return document.getElementById('result').innerText = 'Please enter valid values';
+      const bmi = (w/(h*h)).toFixed(1);
+      let status = '';
+      if(bmi < 18.5) status = 'Underweight';
+      else if(bmi < 25) status = 'Normal';
+      else if(bmi < 30) status = 'Overweight';
+      else status = 'Obese';
+      document.getElementById('result').innerText = `BMI: ${bmi} (${status})`;
+    }
+  </script>
+</body>
+</html>
